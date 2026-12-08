@@ -146,9 +146,9 @@ curl https://api.northstarpayments.com/v1/payments \
     <form id="qf" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="quote">
       <p hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <label for="n">Business name</label><input id="n" name="business_name" required>
-      <label for="e">Email</label><input id="e" name="email" type="email" required>
-      <label for="m">Monthly card volume ($)</label><input id="m" name="monthly_volume" type="number" min="0">
+      <label for="n">Business name</label><input id="n" name="business_name" type="text" autocomplete="organization" maxlength="120" required>
+      <label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="m">Monthly card volume ($)</label><input id="m" name="monthly_volume" type="number" min="0" step="1" inputmode="numeric" maxlength="20">
       <p></p>
       <button class="btn" type="submit">Request my quote</button>
       <div id="sent" role="status">Request sent. We’ll be in touch within one business day.</div>
@@ -909,13 +909,20 @@ POST /v1/transfers
       e.preventDefault();
       /* FORM SETUP: paste your Formspree URL between the quotes (https://formspree.io/f/xxxx).
          Leave it empty to use the mailto fallback. */
+      /* This site is static: there is no database or SQL layer here. If a
+         server-side form endpoint is added later, use parameterized queries
+         there and never build SQL from these form values. */
       var FORM_ENDPOINT='';
       var CONTACT_EMAIL='henrimetty@yahoo.com';
       var f=e.target,btn=f.querySelector('button'),ok=document.getElementById('sent'),bad=document.getElementById('fail'),data=new FormData(f);
+      var clean = function(v, max) { return String(v == null ? '' : v).trim().slice(0, max); };
       ok.style.display='none';bad.style.display='none';btn.disabled=true;
       if(!FORM_ENDPOINT){
-        var subject=encodeURIComponent('Quote request — '+(data.get('business_name')||''));
-        var body=encodeURIComponent('Business: '+(data.get('business_name')||'')+'\nEmail: '+(data.get('email')||'')+'\nMonthly card volume: $'+(data.get('monthly_volume')||''));
+        var business=clean(data.get('business_name'),120);
+        var email=clean(data.get('email'),254);
+        var volume=clean(data.get('monthly_volume'),20);
+        var subject=encodeURIComponent('Quote request — '+business);
+        var body=encodeURIComponent('Business: '+business+'\nEmail: '+email+'\nMonthly card volume: $'+(volume||''));
         ok.textContent='Opening your email app… If it doesn’t open, email henrimetty@yahoo.com.';
         ok.style.display='block';
         btn.disabled=false;
