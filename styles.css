@@ -24,7 +24,7 @@ nav a:hover{color:var(--accent)}
 .calc h2{font-size:1.3rem}
 label{display:block;font-weight:600;margin:14px 0 4px}
 input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-.out{margin-top:20px;padding:16px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.out{margin-top:20px;padding:16px;border-radius:10px;background:#f8fbfc;border:1px solid #c9d4de}
 .out strong{display:block;font:700 2rem "Bricolage Grotesque",sans-serif;color:var(--accent)}
 .fine{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 section{padding:56px 0;border-top:1px solid var(--line)}
@@ -146,7 +146,7 @@ header .btn{background:var(--hi);color:var(--navy);box-shadow:none}
 .hero .btn{background:var(--hi);color:var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .hero .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);box-shadow:none}
 .hero .btn.alt:hover{border-color:#fff}
-.hl{position:relative;white-space:nowrap}.hl::after{content:"";position:absolute;left:0;right:0;bottom:-0.02em;height:0.14em;border-radius:2px;background:var(--hi);opacity:.95}
+.hl{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:0.14em;text-underline-offset:0.1em}
 .proof li{color:#aebfce}
 .proof strong{color:#fff;font-size:1.3rem}
 .calc{color:var(--ink);border-color:#fff;box-shadow:10px 10px 0 var(--hi)}
