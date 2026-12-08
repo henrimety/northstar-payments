@@ -3,63 +3,526 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>NorthStar Payments · Merchant App</title>
-  <meta name="description" content="Interactive merchant app prototype for NorthStar Payments: statement review, test payments, ledger, concierge, and account.">
+  <title>NorthStar Payments | Interchange-plus card processing</title>
+  <meta name="description" content="NorthStar Payments offers interchange-plus card processing for small businesses: a transparent 0.25% + $0.10 markup, no statement fee, and one REST API for payments, refunds, and payouts.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="X-Frame-Options" content="DENY">
   <meta name="referrer-policy" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#0d1712">
+  <meta name="permissions-policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+  <meta name="theme-color" content="#f4efe4">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23233d2e'/%3E%3Cpath d='M18 43V21h8l10 12 10-12h8v22h-7V29L32 40l-8-9v14z' fill='%23f4efe4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <div class="stage">
-    <div class="stage-inner">
-      <aside class="notes">
-        <p class="n-eyebrow">Merchant App · Interactive Prototype</p>
-        <h1 class="n-mark">NorthStar</h1>
-        <p class="n-tag">Payments, minus the runaround.</p>
-        <div class="n-rule"></div>
-        <p class="n-lab">Try the full journey</p>
-        <ul class="n-try">
-          <li><button data-act="tab" data-arg="statement"><span><b>Review your statement</b> — see what NorthStar would cost</span></button></li>
-          <li><button data-act="tab" data-arg="payments"><span><b>Take a payment</b> — create a test payment and watch it settle</span></button></li>
-          <li><button data-act="tab" data-arg="concierge"><span><b>Ask the concierge</b> — pricing, funding, and next steps</span></button></li>
-          <li><button data-act="tab" data-arg="account"><span><b>Manage your account</b> — preferences, security, reset</span></button></li>
-        </ul>
-        <div class="n-rule"></div>
-        <div class="side-rate">
-          <div class="sr-label">Our fixed markup</div>
-          <div class="sr-big">0.25% <span>+</span> $0.10</div>
-          <p>On top of interchange. No lock-in. No statement fee.</p>
-        </div>
-        <p class="n-note">Independent UX prototype — not a live NorthStar account. Demo data only; no card numbers are collected or stored. NorthStar Payments is a fictional product for this prototype.</p>
-        <p class="n-meta">Operate-first · Fraunces &amp; Hanken Grotesk · Pine / Brass / Cream</p>
-      </aside>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-      <div class="phone-wrap">
-        <div class="phone" id="phone">
-          <div class="app">
-            <div class="statusbar">
-              <span id="clock">9:41</span>
-              <span class="sb-r" aria-hidden="true">
-                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx=".5"/><rect x="4.5" y="5" width="2.5" height="6" rx=".5"/><rect x="9" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="13.5" y="0" width="2.5" height="11" rx=".5"/></svg>
-                <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 2.5a10 10 0 0 1 14 0M3.5 5a6 6 0 0 1 9 0M6 7.5a2.2 2.2 0 0 1 4 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
-                <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="currentColor"/><path d="M23 4v4c1-.6 1-3.4 0-4Z" fill="currentColor" opacity=".5"/></svg>
-              </span>
-            </div>
-            <main class="content" id="content"></main>
-            <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
-          </div>
-          <div class="toast" id="toast" role="status" aria-live="polite"></div>
-        </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="NorthStar Payments home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#233d2e"></rect>
+          <path d="M18 43V21h8l10 12 10-12h8v22h-7V29L32 40l-8-9v14z" fill="#f4efe4"></path>
+        </svg>
+        <span class="brand-text">NorthStar <span>Payments</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#pricing">Pricing</a>
+        <a href="#features">Why NorthStar</a>
+        <a href="#api">Developers</a>
+        <a href="#quote">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn secondary hide-sm" href="#api">View API</a>
+        <a class="btn primary" href="#quote">Get a quote</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
-  </div>
-  <script src="app.js" defer></script>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+      <a href="#pricing">Pricing</a>
+      <a href="#features">Why NorthStar</a>
+      <a href="#api">Developers</a>
+      <a href="#quote">Get a quote</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Interchange-plus processing for small businesses</span>
+          <h1>Stop <span class="hl">overpaying</span> to accept cards.</h1>
+          <p class="lede">NorthStar reviews your current processing statement, then quotes transparent interchange-plus pricing — 0.25% + $0.10 on top of interchange, with no statement fee, no PCI penalty fee, and no early-termination fee on standard accounts.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#quote">Get a free statement review</a>
+            <a class="btn secondary" href="#api">Explore the API</a>
+          </div>
+          <ul class="proof">
+            <li><strong>0.25% + $0.10</strong><span>our fixed markup</span></li>
+            <li><strong>No lock-in</strong><span>no long-term contract</span></li>
+            <li><strong>1–2 days</strong><span>to get your funds</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-card" aria-labelledby="calc-title">
+          <div class="card-head">
+            <span class="card-kicker"><span class="live-dot" aria-hidden="true"></span> Estimate</span>
+            <span class="badge">Illustration</span>
+          </div>
+          <h2 id="calc-title">See what you could save</h2>
+          <div class="calc-fields">
+            <label class="field">Monthly card volume
+              <span class="input-wrap"><span>$</span><input id="vol" name="vol" type="number" min="0" step="1000" value="40000" inputmode="numeric"></span>
+            </label>
+            <label class="field">Average sale
+              <span class="input-wrap"><span>$</span><input id="tix" name="tix" type="number" min="1" step="1" value="45" inputmode="numeric"></span>
+            </label>
+            <label class="field field-wide">Current effective rate
+              <span class="input-wrap"><input id="rate" name="rate" type="number" min="0" step="0.01" value="3.10" inputmode="decimal"><span>%</span></span>
+            </label>
+          </div>
+          <div class="result" aria-live="polite">
+            <span class="result-label" id="msg">Estimated yearly savings</span>
+            <strong id="save">$0</strong>
+            <div class="calc-detail"><span>Current <b id="cur">$0</b></span><span>NorthStar <b id="ns">$0</b></span></div>
+            <p class="result-note">Assumes 1.80% interchange + 0.25% + $0.10 per transaction. Your quote depends on your card mix.</p>
+          </div>
+          <a class="card-link" href="#quote">Send me your statement <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <p>Built for restaurants, retail, salons, home services, and e-commerce.</p>
+        <p>Interchange-plus · No lock-in · 1–2 day funding</p>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="What you get with NorthStar">
+      <div class="trust-inner">
+        <div class="trust-item">
+          <span class="trust-label">The model</span>
+          <strong>Interchange-plus</strong>
+          <p>Real network costs plus one fixed markup.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-label">The fees</span>
+          <strong>No surprises</strong>
+          <p>No statement fee, PCI penalty fee, or early-termination fee on standard accounts.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-label">The support</span>
+          <strong>A named contact</strong>
+          <p>Friendly support and next-business-day deposits for most merchants.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-label">The API</span>
+          <strong>One integration</strong>
+          <p>Create, capture, refund, and reconcile payments from one REST API.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Pricing you can read</h2>
+        <p>Interchange-plus means the card networks' actual cost plus one fixed markup. Compare it with the all-in number on your statement.</p>
+      </div>
+
+      <div class="pricing-top">
+        <article class="price-main">
+          <span class="price-label">Standard merchant</span>
+          <div class="price">0.25% <span>+</span> $0.10</div>
+          <p>On top of interchange. One markup, one statement.</p>
+          <ul class="checks">
+            <li>Every fee explained on your statement</li>
+            <li>No statement fee, no PCI penalty fee, no early-termination fee on standard accounts</li>
+            <li>Next-business-day deposits for most merchants</li>
+            <li>A named support contact</li>
+          </ul>
+          <a class="btn primary" href="#quote">Compare your statement</a>
+          <p class="fine">Platforms and marketplaces: ask about split payments and payouts.</p>
+        </article>
+
+        <div class="price-benefits">
+          <article>
+            <h3>Interchange-plus</h3>
+            <p>You pay the card networks' actual cost plus one fixed markup. Every line on your statement is explained.</p>
+          </article>
+          <article>
+            <h3>No surprise fees</h3>
+            <p>No statement fee, no PCI penalty fee, and no early-termination fee on standard accounts.</p>
+          </article>
+          <article>
+            <h3>Funds in 1–2 days</h3>
+            <p>Next-business-day deposits for most merchants, with a named support contact you can call.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="calc-strip">
+        <div class="calc-copy">
+          <span class="eyebrow">Do the math</span>
+          <h3>See the difference on your own numbers.</h3>
+          <p>Change the volume, average sale, and your current effective rate. The estimate uses 1.80% interchange and our 0.25% + $0.10 markup.</p>
+        </div>
+        <div class="calc-inline">
+          <div class="calc-fields compact">
+            <label class="field">Monthly volume
+              <span class="input-wrap"><span>$</span><input id="vol2" name="vol2" type="number" min="0" step="1000" value="40000" inputmode="numeric"></span>
+            </label>
+            <label class="field">Average sale
+              <span class="input-wrap"><span>$</span><input id="tix2" name="tix2" type="number" min="1" step="1" value="45" inputmode="numeric"></span>
+            </label>
+            <label class="field">Current rate
+              <span class="input-wrap"><input id="rate2" name="rate2" type="number" min="0" step="0.01" value="3.10" inputmode="decimal"><span>%</span></span>
+            </label>
+          </div>
+          <output id="save2" class="calc-output" for="vol2 tix2 rate2">Estimated yearly savings: $0</output>
+        </div>
+      </div>
+
+      <div class="platforms">
+        <div>
+          <span class="eyebrow">Built for scale</span>
+          <h3>Platforms and marketplaces</h3>
+          <p>Onboard sellers, split payments, and pay everyone out from one account.</p>
+        </div>
+        <a class="btn secondary" href="#quote">Talk about platforms</a>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="section-head">
+        <span class="eyebrow">Why NorthStar</span>
+        <h2>Everything around the payment</h2>
+        <p>The pieces most processors leave to you, built in.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          <h3>Hosted card fields</h3>
+          <p>Collect cards securely and keep card numbers off your servers.</p>
+          <a class="more" href="#api">API details</a>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"></path></svg>
+          <h3>Smart routing</h3>
+          <p>Send each payment where it costs least, with automatic fallback.</p>
+          <a class="more" href="#api">API details</a>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+          <h3>Webhooks</h3>
+          <p>One clean set of events for payments, refunds, disputes, and payouts.</p>
+          <a class="more" href="#api">API details</a>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          <h3>Dispute protection</h3>
+          <p>Prevent chargebacks and respond with evidence before the deadline.</p>
+          <a class="more" href="#api">API details</a>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg>
+          <h3>Platforms and marketplaces</h3>
+          <p>Onboard sellers, split payments, and pay everyone out.</p>
+          <a class="more" href="#quote">Talk about platforms</a>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"></path><path d="M5 16a4 4 0 0 1 4-4h10"></path></svg>
+          <h3>Plain-English glossary</h3>
+          <p>Every fee and term on your statement, explained.</p>
+          <span class="more">Available now</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section api" id="api">
+      <div class="api-inner">
+        <div class="api-top">
+          <div class="api-copy">
+            <span class="eyebrow light">For developers</span>
+            <h2>One API for every payment.</h2>
+            <p>Create a payment with a single request. We route it, retry soft declines, and send you one clean set of events. Predictable REST and JSON, safe retries with idempotency keys, and test mode for approved developers.</p>
+            <ul class="checks light">
+              <li>Predictable REST and JSON</li>
+              <li>Safe retries with idempotency keys</li>
+              <li>Test mode with magic amounts</li>
+            </ul>
+
+            <div class="api-links">
+              <div><span>Base URL</span><code>https://api.northstarpayments.com/v1</code></div>
+              <div><span>Auth</span><code>Authorization: Bearer &lt;secret_key&gt;</code></div>
+              <div><span>Idempotency</span><code>Idempotency-Key: &lt;unique-value&gt;</code></div>
+            </div>
+
+            <div class="api-actions">
+              <a class="btn primary" href="#quote">Get API access</a>
+              <a class="btn ghost-light" href="#quote">Read the quickstart</a>
+            </div>
+          </div>
+
+          <div class="api-code">
+            <div class="code-tabs" role="tablist" aria-label="Code example">
+              <button class="on" id="tab-curl" type="button" role="tab" aria-selected="true" aria-controls="code-curl" data-code-tab="curl">cURL</button>
+              <button id="tab-node" type="button" role="tab" aria-selected="false" aria-controls="code-node" data-code-tab="node">Node</button>
+            </div>
+
+            <pre class="code" id="code-curl" role="tabpanel" aria-labelledby="tab-curl"><code><span class="c"># Create a payment</span>
+curl https://api.northstarpayments.com/v1/payments \
+  -H <span class="s">"Authorization: Bearer YOUR_SECRET_KEY"</span> \
+  -H <span class="s">"Idempotency-Key: 7c1e-4a2b"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "amount": 12500,
+    "currency": "usd",
+    "payment_method": "pm_4h9d2a",
+    "metadata": { "order_id": "A-1042" }
+  }'</span></code></pre>
+
+            <pre class="code" id="code-node" role="tabpanel" aria-labelledby="tab-node" hidden><code><span class="k">const</span> payment = <span class="k">await</span> ns.payments.create({
+  amount: <span class="n">12500</span>,
+  currency: <span class="s">'usd'</span>,
+  payment_method: <span class="s">'pm_4h9d2a'</span>,
+  metadata: { order_id: <span class="s">'A-1042'</span> },
+  routing: { strategy: <span class="s">'lowest_cost'</span>, fallback: <span class="k">true</span> }
+});</code></pre>
+
+            <div class="code-result"><strong>Payment succeeded</strong><span>$125.00 · pay_8f2k1x · routed automatically</span></div>
+          </div>
+        </div>
+
+        <div class="api-table-wrap">
+          <h3>Endpoints</h3>
+          <div class="table-scroll">
+            <table class="api-table">
+              <caption class="sr-only">NorthStar Payments API endpoints</caption>
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">Endpoint</th><th scope="col">What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/payments</code></td><td>Create a payment</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/payments/{id}</code></td><td>Retrieve a payment</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/payments/{id}/capture</code></td><td>Capture an authorized payment</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/payments/{id}/void</code></td><td>Void before capture</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/payments/{id}/refunds</code></td><td>Refund fully or partially</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/refunds</code></td><td>List refunds</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/refunds/{id}</code></td><td>Retrieve a refund</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/payment_methods</code></td><td>Tokenize a card or bank account</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/payment_methods/{id}/attach</code></td><td>Attach a payment method to a customer</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/payment_methods/{id}/detach</code></td><td>Detach a payment method from a customer</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/customers</code></td><td>Create a customer</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/customers/{id}</code></td><td>Retrieve a customer</td></tr>
+                <tr><td><span class="method patch">PATCH</span></td><td><code>/v1/customers/{id}</code></td><td>Update a customer</td></tr>
+                <tr><td><span class="method del">DELETE</span></td><td><code>/v1/customers/{id}</code></td><td>Delete a customer</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/balance</code></td><td>Retrieve account balance</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/payouts</code></td><td>List payouts</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/transfers</code></td><td>Create a transfer</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/disputes/{id}/evidence</code></td><td>Add evidence to a dispute</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/routing_rules</code></td><td>Create a routing rule</td></tr>
+                <tr><td><span class="method post">POST</span></td><td><code>/v1/events/{id}/resend</code></td><td>Resend an event</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/connected_accounts</code></td><td>List connected accounts</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/connected_accounts/{id}</code></td><td>Retrieve a connected account</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="api-notes">
+          <div>
+            <h3>Idempotency</h3>
+            <p>Send a unique <code>Idempotency-Key</code> on every POST so a retry never creates a second charge.</p>
+          </div>
+          <div>
+            <h3>Webhooks</h3>
+            <p>One clean set of events for payments, refunds, disputes, and payouts. Verify signatures and deduplicate on <code>event.id</code>.</p>
+          </div>
+          <div>
+            <h3>Security</h3>
+            <p>Keep secret keys on your server. Use a server-side SDK or a thin proxy, store keys in a secrets manager, and never expose them in browser code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section use-cases" id="use-cases">
+      <div class="use-grid">
+        <div class="use-copy">
+          <span class="eyebrow">Made for the moment someone pays</span>
+          <h2>A fast tap at the counter, or a card handed across the table.</h2>
+          <p>Your customers pay in seconds and your staff stay focused on service. Whether you take payments at a restaurant table, a retail register, or a job site, the setup is simple.</p>
+          <ul class="checks">
+            <li>Customers pay at their seat, so the card never leaves their hands.</li>
+            <li>No waiting for the check or a trip to the counter.</li>
+            <li>Staff stay with guests instead of running back and forth.</li>
+          </ul>
+          <a class="btn secondary" href="#quote">Talk through your setup</a>
+        </div>
+        <figure class="use-photo">
+          <img src="hero.webp" alt="A merchant accepting a card payment at a table with a wireless terminal." width="1280" height="720" loading="lazy">
+          <figcaption>Table-side payments <span>Servers bring the terminal to the customer, so no one waits for the check.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="hardware-grid">
+        <article class="hardware">
+          <span class="hw-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+          </span>
+          <h3>Point-of-sale systems that fit your counter</h3>
+          <p>We supply and program the terminals, so you can start taking payments the day they arrive.</p>
+          <span class="more">Countertop terminal</span>
+        </article>
+        <article class="hardware">
+          <span class="hw-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg>
+          </span>
+          <h3>Handheld terminal</h3>
+          <p>Wireless payments for table-side service, deliveries, and job sites.</p>
+          <span class="more">Handheld terminal</span>
+        </article>
+        <article class="hardware">
+          <span class="hw-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 20h8M12 18v2"></path></svg>
+          </span>
+          <h3>Online and invoicing</h3>
+          <p>Take payments on your website, by link, or by invoice.</p>
+          <span class="more">Online payments</span>
+        </article>
+      </div>
+
+      <div class="industries">
+        <span class="eyebrow">Who we work with</span>
+        <ul class="tags">
+          <li>Restaurants</li>
+          <li>Retail</li>
+          <li>Salons and spas</li>
+          <li>Home services</li>
+          <li>Professional services</li>
+          <li>E-commerce</li>
+          <li>Nonprofits</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section quote" id="quote">
+      <div class="quote-grid">
+        <div class="quote-copy">
+          <span class="eyebrow">Get a quote</span>
+          <h2>Tell us what you pay now.</h2>
+          <p>Send your details and we'll reply within one business day. For the fastest review, attach a recent processing statement when we reply.</p>
+          <ul class="checks">
+            <li>Free statement review</li>
+            <li>Interchange-plus quote with the math shown</li>
+            <li>No long-term contract to start</li>
+          </ul>
+          <p class="fine">Prefer email? <a href="mailto:henrimetty@yahoo.com">henrimetty@yahoo.com</a>. This site is a prototype; the form opens your email app and does not send data to a server.</p>
+        </div>
+
+        <form class="quote-form" id="quote-form" novalidate>
+          <div class="form-field">
+            <label for="q-name">Business name</label>
+            <input id="q-name" name="business_name" type="text" autocomplete="organization" maxlength="120" required>
+            <p class="error" data-error-for="q-name"></p>
+          </div>
+          <div class="form-field">
+            <label for="q-email">Email</label>
+            <input id="q-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <p class="error" data-error-for="q-email"></p>
+          </div>
+          <div class="form-field">
+            <label for="q-volume">Monthly card volume <span>($)</span></label>
+            <input id="q-volume" name="monthly_volume" type="number" min="0" step="1" inputmode="numeric" maxlength="20">
+            <p class="error" data-error-for="q-volume"></p>
+          </div>
+          <div class="form-field form-field-full">
+            <label for="q-message">What should we review? <span>(optional)</span></label>
+            <textarea id="q-message" name="message" rows="4" maxlength="1000"></textarea>
+            <p class="error" data-error-for="q-message"></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Request my quote</button>
+            <span class="form-note" id="form-note" role="status" aria-live="polite"></span>
+          </div>
+          <noscript><p class="fine">This form needs JavaScript. Email henrimetty@yahoo.com.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="NorthStar Payments home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#f4efe4"></rect>
+            <path d="M18 43V21h8l10 12 10-12h8v22h-7V29L32 40l-8-9v14z" fill="#233d2e"></path>
+          </svg>
+          <span class="brand-text">NorthStar <span>Payments</span></span>
+        </a>
+        <p>Interchange-plus payment processing for small businesses.</p>
+        <p class="fine">NorthStar Payments is a fictional product for this prototype. Not a live account. No card numbers are collected or stored.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#pricing">Pricing</a>
+        <a href="#features">Features</a>
+        <a href="#api">API</a>
+        <a href="#quote">Get a quote</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developers</h4>
+        <a href="#api">API overview</a>
+        <a href="#api">Endpoints</a>
+        <a href="#api">Webhooks</a>
+        <a href="merchant-app.html">Merchant demo</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#quote">Contact</a>
+        <button type="button" class="linklike" data-dialog="privacy">Privacy</button>
+        <button type="button" class="linklike" data-dialog="terms">Terms</button>
+        <a href="mailto:henrimetty@yahoo.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> NorthStar Payments. NorthStar Payments is a registered ISO/MSP of [Sponsor Bank Name], [City, State]. Card processing services are provided by [Processor Name]. Replace these placeholders with your sponsor bank and processor details before launch.</p>
+      <p>This is a prototype, not legal advice.</p>
+    </div>
+  </footer>
+
+  <dialog id="privacy-dialog" class="modal">
+    <div class="modal-head">
+      <h2>Privacy</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close privacy dialog">×</button>
+    </div>
+    <div class="modal-body">
+      <p>This prototype is a static front-end. The quote form opens your email app; it does not send your details to a NorthStar server. Do not enter card numbers or other sensitive data.</p>
+      <p>NorthStar Payments is a fictional product for this prototype. This is not a privacy policy or legal advice.</p>
+    </div>
+  </dialog>
+
+  <dialog id="terms-dialog" class="modal">
+    <div class="modal-head">
+      <h2>Terms</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close terms dialog">×</button>
+    </div>
+    <div class="modal-body">
+      <p>This prototype is for demonstration only. It is not a live payment processing account, and no money moves. Fees, terms, and legal requirements are illustrative.</p>
+      <p>Consult a qualified professional before using any payment service. This is not legal advice.</p>
+    </div>
+  </dialog>
+
+  <script src="site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NorthStar Payments · Merchant App</title>
+  <meta name="description" content="Interactive merchant app prototype for NorthStar Payments: statement review, test payments, ledger, concierge, and account.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer-policy" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0d1712">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23233d2e'/%3E%3Cpath d='M18 43V21h8l10 12 10-12h8v22h-7V29L32 40l-8-9v14z' fill='%23f4efe4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="stage">
+    <div class="stage-inner">
+      <aside class="notes">
+        <p class="n-eyebrow">Merchant App · Interactive Prototype</p>
+        <h1 class="n-mark">NorthStar</h1>
+        <p class="n-tag">Payments, minus the runaround.</p>
+        <div class="n-rule"></div>
+        <p class="n-lab">Try the full journey</p>
+        <ul class="n-try">
+          <li><button data-act="tab" data-arg="statement"><span><b>Review your statement</b> — see what NorthStar would cost</span></button></li>
+          <li><button data-act="tab" data-arg="payments"><span><b>Take a payment</b> — create a test payment and watch it settle</span></button></li>
+          <li><button data-act="tab" data-arg="concierge"><span><b>Ask the concierge</b> — pricing, funding, and next steps</span></button></li>
+          <li><button data-act="tab" data-arg="account"><span><b>Manage your account</b> — preferences, security, reset</span></button></li>
+        </ul>
+        <div class="n-rule"></div>
+        <div class="side-rate">
+          <div class="sr-label">Our fixed markup</div>
+          <div class="sr-big">0.25% <span>+</span> $0.10</div>
+          <p>On top of interchange. No lock-in. No statement fee.</p>
+        </div>
+        <p class="n-note">Independent UX prototype — not a live NorthStar account. Demo data only; no card numbers are collected or stored. NorthStar Payments is a fictional product for this prototype.</p>
+        <p class="n-meta"><a href="index.html">Marketing site</a> · Operate-first · Fraunces &amp; Hanken Grotesk · Pine / Brass / Cream</p>
+      </aside>
+
+      <div class="phone-wrap">
+        <div class="phone" id="phone">
+          <div class="app">
+            <div class="statusbar">
+              <span id="clock">9:41</span>
+              <span class="sb-r" aria-hidden="true">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx=".5"/><rect x="4.5" y="5" width="2.5" height="6" rx=".5"/><rect x="9" y="2.5" width="2.5" height="8.5" rx=".5"/><rect x="13.5" y="0" width="2.5" height="11" rx=".5"/></svg>
+                <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 2.5a10 10 0 0 1 14 0M3.5 5a6 6 0 0 1 9 0M6 7.5a2.2 2.2 0 0 1 4 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="currentColor"/><path d="M23 4v4c1-.6 1-3.4 0-4Z" fill="currentColor" opacity=".5"/></svg>
+              </span>
+            </div>
+            <main class="content" id="content"></main>
+            <nav class="tabbar" id="tabbar" aria-label="Primary"></nav>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
