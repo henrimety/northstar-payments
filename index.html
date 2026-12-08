@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-NorthStar2026'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://api.northstarpayments.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
 <title>NorthStar Payments – Card processing for small businesses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 :root{--bg:#fff;--surface:#f4f7fa;--ink:#0f2a43;--muted:#5a6b7b;--line:#d5dee7;--accent:#0e7c86;--accent-ink:#fff;--hi:#f2b134;--hi-ink:#0f2a43;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1096,7 +1101,7 @@ POST /v1/transfers
 </div>
 </div>
 
-<script>
+<script nonce="NorthStar2026">
 (function(){
   var v=document.getElementById('vol'),t=document.getElementById('tix'),r=document.getElementById('rate'),
       s=document.getElementById('save'),m=document.getElementById('msg');
@@ -1124,7 +1129,7 @@ POST /v1/transfers
   });
 })();
 </script>
-<script>
+<script nonce="NorthStar2026">
 (function(){
   var docIds=['overview', 'quickstart', 'auth', 'payments', 'methods', 'customers', 'refunds', 'routing', 'webhooks', 'errors', 'disputes', 'testing', 'golive'],site=document.getElementById('site-view'),docs=document.getElementById('docs-view'),hub=document.getElementById('hub-view'),gv=document.getElementById('guide-view'),lv=document.getElementById('link-view'),gl=document.getElementById('gloss-view'),lg=document.getElementById('legal-view'),gIds=['g-statement','g-chargebacks','g-pci','g-terminal','g-fields','g-wallets','g-subscriptions','g-invoicing','g-recovery','g-dashboard','g-sdks','g-platforms','g-saas','g-marketplace','g-onboarding','g-capabilities','g-charges','g-account-calls','g-cpayouts','g-platform-mgmt','g-tax'];
   function route(hh){
@@ -1146,8 +1151,8 @@ POST /v1/transfers
   route();
 })();
 </script>
-<script>(function(){var q=document.getElementById('gs'),items=document.querySelectorAll('.tm'),n=document.getElementById('gn');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),c=0;items.forEach(function(t){var m=!v||t.textContent.toLowerCase().indexOf(v)>-1;t.hidden=!m;if(m)c++;});n.textContent=c+(c===1?' term':' terms');});})();</script>
-<script>(function(){var s=document.getElementById('site-view');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});s.querySelectorAll('section:not(#quote),.cols div,.hw figure,.tags li').forEach(function(el){el.classList.add('rv');io.observe(el);});})();</script>
-<script>(function(){var bs=document.querySelectorAll('.tabs button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('p-curl').hidden=b.dataset.t!=='curl';document.getElementById('p-node').hidden=b.dataset.t!=='node';});});})();</script>
+<script nonce="NorthStar2026">(function(){var q=document.getElementById('gs'),items=document.querySelectorAll('.tm'),n=document.getElementById('gn');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),c=0;items.forEach(function(t){var m=!v||t.textContent.toLowerCase().indexOf(v)>-1;t.hidden=!m;if(m)c++;});n.textContent=c+(c===1?' term':' terms');});})();</script>
+<script nonce="NorthStar2026">(function(){var s=document.getElementById('site-view');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});s.querySelectorAll('section:not(#quote),.cols div,.hw figure,.tags li').forEach(function(el){el.classList.add('rv');io.observe(el);});})();</script>
+<script nonce="NorthStar2026">(function(){var bs=document.querySelectorAll('.tabs button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('p-curl').hidden=b.dataset.t!=='curl';document.getElementById('p-node').hidden=b.dataset.t!=='node';});});})();</script>
 </body>
 </html>
