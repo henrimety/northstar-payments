@@ -268,7 +268,7 @@
 
             <div class="api-actions">
               <a class="btn primary" href="#quote">Get API access</a>
-              <a class="btn ghost-light" href="#quote">Read the quickstart</a>
+              <a class="btn ghost-light" href="#endpoints">See the endpoint table</a>
             </div>
           </div>
 
@@ -302,7 +302,7 @@ curl https://api.northstarpayments.com/v1/payments \
           </div>
         </div>
 
-        <div class="api-table-wrap">
+        <div class="api-table-wrap" id="endpoints">
           <h3>Endpoints</h3>
           <div class="table-scroll">
             <table class="api-table">
@@ -328,6 +328,7 @@ curl https://api.northstarpayments.com/v1/payments \
                 <tr><td><span class="method get">GET</span></td><td><code>/v1/balance</code></td><td>Retrieve account balance</td></tr>
                 <tr><td><span class="method get">GET</span></td><td><code>/v1/payouts</code></td><td>List payouts</td></tr>
                 <tr><td><span class="method post">POST</span></td><td><code>/v1/transfers</code></td><td>Create a transfer</td></tr>
+                <tr><td><span class="method get">GET</span></td><td><code>/v1/disputes</code></td><td>List disputes</td></tr>
                 <tr><td><span class="method post">POST</span></td><td><code>/v1/disputes/{id}/evidence</code></td><td>Add evidence to a dispute</td></tr>
                 <tr><td><span class="method post">POST</span></td><td><code>/v1/routing_rules</code></td><td>Create a routing rule</td></tr>
                 <tr><td><span class="method post">POST</span></td><td><code>/v1/events/{id}/resend</code></td><td>Resend an event</td></tr>
