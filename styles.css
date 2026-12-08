@@ -164,7 +164,7 @@ footer a{color:#fff}
 .tags li{font-size:1.05rem;padding:11px 22px}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .hero>div:first-child>*{animation:up .7s both}.hero>div:first-child>*:nth-child(2){animation-delay:.08s}.hero>div:first-child>*:nth-child(3){animation-delay:.16s}.hero>div:first-child>*:nth-child(n+4){animation-delay:.24s}.hero .calc{animation:up .8s .2s both}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.rv{transition:opacity .7s ease,transform .7s ease}
 @media (max-width:760px){.hero{padding:36px 0 96px}.hero::after{font-size:300px}.shot{margin:-60px 0 64px}}
 @media (prefers-reduced-motion:reduce){.hero>div:first-child>*,.hero .calc{animation:none}.rv{opacity:1;transform:none;transition:none}}
 .hero::before{background-size:135% 135%;animation:drift 16s ease-in-out infinite alternate}
@@ -197,3 +197,35 @@ footer a{color:#fff}
 .feat span::after{content:" →"}
 @media (max-width:760px){#developers{padding:64px 0}#developers .dev,.feats{grid-template-columns:1fr}.result{margin-left:12px}}
 @media (prefers-reduced-motion:reduce){.hero::before{animation:none}.feat{transition:none}}
+
+/* White background theme for the marketing site */
+body::before{background:#fff}
+header{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line);clip-path:none;border-bottom:1px solid var(--line)}
+header .logo,header nav a:not(.btn){color:var(--ink)}
+header nav a:not(.btn):hover{color:var(--accent)}
+header .btn{background:var(--hi);color:var(--navy);box-shadow:none}
+.hero{background:#fff;color:var(--ink);box-shadow:none;clip-path:none}
+.hero::before{background:none}
+.hero::after{content:none}
+.hero h1{color:var(--ink)}
+.hero>div:first-child>p{color:var(--muted)}
+.eyebrow{color:var(--accent);background:rgba(14,124,134,.1)}
+.hero .btn{background:var(--hi);color:var(--navy);box-shadow:0 10px 24px rgba(15,42,67,.15)}
+.hero .btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hero .btn.alt:hover{border-color:var(--ink)}
+.proof li{color:var(--muted)}
+.proof strong{color:var(--ink)}
+.calc{border-color:var(--ink);box-shadow:10px 10px 0 var(--hi)}
+#pricing{background:#fff;box-shadow:none;clip-path:none;border-top:1px solid var(--line)}
+#quote{background:#fff;color:var(--ink);box-shadow:none;clip-path:none;border-top:1px solid var(--line)}
+#quote h2,#quote p{color:var(--ink)}
+#quote form{background:#fff;color:var(--ink);border:1px solid var(--line)}
+#quote form .btn{background:var(--navy);color:#fff;box-shadow:none}
+footer{background:#fff;color:var(--muted);box-shadow:none;clip-path:none;border-top:1px solid var(--line);margin-top:0}
+footer a{color:var(--ink)}
+#developers{background:#fff;color:var(--ink);box-shadow:none;clip-path:none;border-top:1px solid var(--line)}
+#developers h2{color:var(--ink)}
+#developers p{color:var(--muted)}
+#developers .checks li{border-color:var(--line);color:var(--ink)}
+#developers .btn.alt{color:var(--ink);border-color:var(--ink)}
+#developers .btn:not(.alt){background-color:var(--hi);color:var(--navy)}
