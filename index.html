@@ -162,7 +162,7 @@ curl https://api.northstarpayments.com/v1/payments \
       <p></p>
       <button class="btn" type="submit">Request my quote</button>
       <div id="sent" role="status">Request sent. We’ll be in touch within one business day.</div>
-      <div id="fail" role="alert">We couldn’t send your request. Please try again, or email [contact email].</div>
+      <div id="fail" role="alert">We couldn’t send your request. Please try again, or email henrimetty@yahoo.com.</div>
     </form>
   </div>
 </section>
@@ -916,19 +916,27 @@ POST /v1/transfers
   }
   [v,t,r].forEach(function(el){el.addEventListener('input',calc)});calc();
   document.getElementById('qf').addEventListener('submit',function(e){
-    e.preventDefault();
-    /* FORM SETUP: paste your Formspree URL between the quotes (https://formspree.io/f/xxxx).
-       Leave it empty if the site is hosted on Netlify, which collects the form automatically. */
-    var FORM_ENDPOINT='';
-    var f=e.target,btn=f.querySelector('button'),ok=document.getElementById('sent'),bad=document.getElementById('fail'),data=new FormData(f);
-    ok.style.display='none';bad.style.display='none';btn.disabled=true;
-    var req=FORM_ENDPOINT
-      ?fetch(FORM_ENDPOINT,{method:'POST',body:data,headers:{'Accept':'application/json'}})
-      :fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()});
-    req.then(function(r){if(!r.ok)throw new Error('send failed');ok.style.display='block';f.reset();})
-      .catch(function(){bad.style.display='block';})
-      .then(function(){btn.disabled=false;});
-  });
+      e.preventDefault();
+      /* FORM SETUP: paste your Formspree URL between the quotes (https://formspree.io/f/xxxx).
+         Leave it empty to use the mailto fallback. */
+      var FORM_ENDPOINT='';
+      var CONTACT_EMAIL='henrimetty@yahoo.com';
+      var f=e.target,btn=f.querySelector('button'),ok=document.getElementById('sent'),bad=document.getElementById('fail'),data=new FormData(f);
+      ok.style.display='none';bad.style.display='none';btn.disabled=true;
+      if(!FORM_ENDPOINT){
+        var subject=encodeURIComponent('Quote request — '+(data.get('business_name')||''));
+        var body=encodeURIComponent('Business: '+(data.get('business_name')||'')+'\nEmail: '+(data.get('email')||'')+'\nMonthly card volume: $'+(data.get('monthly_volume')||''));
+        ok.textContent='Opening your email app… If it doesn’t open, email henrimetty@yahoo.com.';
+        ok.style.display='block';
+        btn.disabled=false;
+        window.location.href='mailto:'+CONTACT_EMAIL+'?subject='+subject+'&body='+body;
+        return;
+      }
+      var req=fetch(FORM_ENDPOINT,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+      req.then(function(r){if(!r.ok)throw new Error('send failed');ok.textContent='Request sent. We’ll be in touch within one business day.';ok.style.display='block';f.reset();})
+        .catch(function(){bad.style.display='block';})
+        .then(function(){btn.disabled=false;});
+    });
 })();
 </script>
 <script nonce="NorthStar2026">
